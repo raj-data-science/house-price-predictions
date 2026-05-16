@@ -1,24 +1,28 @@
-from flask import Flask, request, render_template
+import streamlit as st
 import pickle
 import numpy as np
 
-app = Flask(__name__)
+# Load model
+with open("house_model.pkl", "rb") as file:
+    model = pickle.load(file)
 
-# load model
-model = pickle.load(open('model.pkl', 'rb'))
+# Title
+st.title("House Price Prediction")
 
-@app.route('/')
-def home():
-    return render_template('index.html')
+st.write("Enter house details below")
 
-@app.route('/predict', methods=['POST'])
-def predict():
-    features = [float(x) for x in request.form.values()]
-    final_features = [np.array(features)]
-    
-    prediction = model.predict(final_features)
+# User Inputs
+area = st.number_input("Area (sqft)", min_value=100)
 
-    return render_template('index.html', prediction_text=f'Predicted Price: {prediction[0]}')
+bedrooms = st.number_input("Bedrooms", min_value=1)
 
-if __name__ == "__main__":
-    app.run(debug=True)
+bathrooms = st.number_input("Bathrooms", min_value=1)
+
+# Predict Button
+if st.button("Predict Price"):
+
+    features = np.array([[area, bedrooms, bathrooms]])
+
+    prediction = model.predict(features)
+
+    st.success(f"Predicted Price: ₹ {prediction[0]:,.2f}")

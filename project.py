@@ -24,9 +24,9 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
 # Train model
 model = LinearRegression()
 model.fit(X_train, y_train)
-
-# Save model
-with open('model.pkl', 'wb') as file:
+t=model.predict(X_test)
+print(t)
+with open("house_model.pkl", "wb") as file:
     pickle.dump(model, file)
 
-print("✅ Model trained and saved successfully")
+print("Model saved successfully")
